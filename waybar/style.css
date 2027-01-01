@@ -1,0 +1,77 @@
+* { font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif; font-size: 12px; min-height: 0; }
+window#waybar { background: transparent; color: #d3c6aa; }
+#workspaces, #clock, #mpris, #cpu, #custom-gpu, #memory, #disk, #pulseaudio, #tray { background: rgba(30, 35, 38, 0.92); border: 1px solid #414b50; border-radius: 10px; padding: 0 10px; margin: 2px 0; }
+#workspaces { padding: 0 4px; }
+#workspaces button { padding: 0 8px; margin: 3px 2px; border-radius: 7px; color: #9da9a0; background: transparent; border: none; }
+#workspaces button.active { color: #1e2326; background: #a7c080; font-weight: 700; }
+#mpris { color: #a7c080; }
+#cpu { color: #e69875; }
+#custom-gpu { color: #83c092; }
+#memory { color: #dbbc7f; }
+#disk { color: #7fbbb3; }
+#pulseaudio { color: #d3c6aa; }
+
+/* Everforest Power Island */
+#custom-power {
+    background-color: #2d353b;
+    color: #a7c080;
+    border: 1px solid #475258;
+    border-radius: 12px;
+    padding: 0 12px;
+    margin: 4px 6px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+#custom-power:hover {
+    background-color: #3d484d;
+    color: #e67e80;
+    border-color: #e67e80;
+}
+
+#custom-power {
+    background-color: #2d353b;
+    color: #a7c080;
+    border: 1px solid #475258;
+    border-radius: 12px;
+    padding: 0 10px;
+    margin: 4px 8px;
+    min-width: 28px;
+    font-size: 15px;
+}
+#custom-power:hover {
+    background-color: #3d484d;
+    color: #a7c080;
+    border-color: #a7c080;
+}
+
+#center-hub {
+    background-color: #2d353b;
+    border: 1px solid #475258;
+    border-radius: 10px;
+    padding: 0 8px;
+    margin: 5px 0;
+}
+#center-hub #clock,
+#center-hub #custom-power-menu {
+    background: transparent;
+    border: none;
+    margin: 0;
+    padding: 0 6px;
+    font-size: 13px;
+}
+#center-hub #custom-power-menu {
+    color: #a7c080;
+}
+#center-hub #custom-power-menu:hover {
+    color: #e67e80;
+}
+
+#center-hub #mpris {
+    background: transparent;
+    border: none;
+    margin: 0;
+    padding: 0 8px;
+    color: #d3c6aa;
+    font-size: 13px;
+}

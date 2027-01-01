@@ -1,0 +1,108 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "margin-top": 6,
+  "margin-left": 10,
+  "margin-right": 10,
+  "spacing": 8,
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+  "modules-center": [
+    "group/center-hub"
+  ],
+  "modules-right": [
+    "custom/updates",
+    "cpu",
+    "custom/gpu",
+    "memory",
+    "disk",
+    "pulseaudio",
+    "tray"
+  ],
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "persistent-workspaces": {
+      "*": 5
+    },
+    "format-icons": {
+      "1": "󰈹",
+      "2": "",
+      "3": "󰉋",
+      "4": "󰊴",
+      "5": "󰎆",
+      "default": ""
+    }
+  },
+  "clock": {
+    "format": "󰥔 {:%H:%M  %d.%m}"
+  },
+  "mpris": {
+    "format": "{player_icon} {dynamic}",
+    "format-paused": "{status_icon} <i>{dynamic}</i>",
+    "dynamic-len": 24,
+    "player-icons": {
+      "default": "▶",
+      "spotify": "",
+      "firefox": "󰈹"
+    },
+    "status-icons": {
+      "paused": "⏸"
+    },
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
+  },
+  "cpu": {
+    "format": " {usage}%",
+    "interval": 2
+  },
+  "custom/gpu": {
+    "exec": "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits",
+    "format": "󰢮 {}%",
+    "interval": 2
+  },
+  "memory": {
+    "format": "󰍛 {percentage}%",
+    "interval": 2
+  },
+  "disk": {
+    "format": "󰋊 {percentage_used}%",
+    "paths": [
+      "/"
+    ],
+    "interval": 30
+  },
+  "pulseaudio": {
+    "format": "󰕾 {volume}%",
+    "format-muted": "󰝟",
+    "on-click": "pavucontrol"
+  },
+  "custom/power": {
+    "format": "⏻",
+    "tooltip": false,
+    "on-click": "wlogout"
+  },
+  "group/center-hub": {
+    "orientation": "inherit",
+    "modules": [
+      "clock",
+      "mpris",
+      "custom/power-menu"
+    ]
+  },
+  "custom/power-menu": {
+    "format": "⏻",
+    "tooltip": false,
+    "on-click": "wlogout"
+  },
+  "custom/updates": {
+    "format": "󰏔 {}",
+    "interval": 1800,
+    "exec": "bash -c 'n=$(checkupdates 2>/dev/null | wc -l); [ \"$n\" -gt 0 ] && echo \"$n\"'",
+    "tooltip": true,
+    "tooltip-format": "Klikni za ažuriranje sistema",
+    "on-click": "kitty -e bash -c 'sudo pacman -Syu; read -p \"Gotovo! Enter za izlaz...\"'"
+  }
+}
